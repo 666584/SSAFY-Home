@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>회원 정보 — SSAFY Home</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['"DM Serif Display"', 'serif'],
+        sans: ['"DM Sans"', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/profile.css">
+
+</head>
+
+<body class="font-sans min-h-screen flex flex-col" style="background:#141128;">
+
+
+<!-- NAVBAR -->
+<nav class="border-b border-violet-400/15 backdrop-blur-xl"
+     style="background:rgba(20,17,40,0.92);">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+<a href="index.html"
+class="font-serif text-2xl text-white tracking-tight flex items-center gap-2">
+
+<span class="text-violet-300">⌂</span>
+SSAFY Home
+
+</a>
+
+</div>
+
+</nav>
+
+
+<!-- MAIN -->
+<main class="flex-1 flex items-center justify-center px-4 py-16">
+
+<div class="w-full max-w-md">
+
+<!-- title -->
+<div class="text-center mb-8">
+
+<h1 class="font-serif text-3xl text-white">
+회원 정보
+</h1>
+
+<p class="text-purple-200/70 text-sm mt-2">
+계정 정보를 수정할 수 있습니다
+</p>
+
+</div>
+
+
+<!-- CARD -->
+<div class="profile-card rounded-2xl p-8 border border-violet-400/28">
+
+<form id="profileForm">
+
+<!-- username -->
+<div class="mb-5">
+
+<label class="profile-label">
+이름
+</label>
+
+<input
+id="username"
+class="profile-input"
+required
+>
+
+</div>
+
+
+<!-- email -->
+<div class="mb-5">
+
+<label class="profile-label">
+이메일
+</label>
+
+<input
+id="email"
+type="email"
+class="profile-input"
+required
+>
+
+</div>
+
+
+<!-- password -->
+<div class="mb-6">
+
+<label class="profile-label">
+비밀번호
+</label>
+
+<input
+id="password"
+type="password"
+class="profile-input"
+required
+>
+
+</div>
+
+
+<button class="profile-btn-save">
+정보 수정
+</button>
+
+</form>
+
+
+<hr class="profile-divider">
+
+
+<button
+id="deleteAccount"
+class="profile-btn-delete"
+>
+계정 삭제
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+
+<footer class="border-t border-violet-400/15 py-5 text-center text-xs text-purple-200/65">
+
+© 2026 <span class="text-violet-300">SSAFY Home</span>
+
+</footer>
+
+
+<script src="js/auth/auth.js"></script>
+<script src="js/auth/profile.js"></script>
+
+</body>
+</html>

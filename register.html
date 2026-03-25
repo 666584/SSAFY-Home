@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원가입 — SSAFY Home</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/register.css" />
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col register-page">
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="sticky top-0 z-50 border-b border-violet-400/15 backdrop-blur-xl register-nav">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl text-white tracking-tight flex items-center gap-2">
+        <span class="text-violet-300">⌂</span> SSAFY Home
+      </a>
+
+      <div class="flex items-center gap-1">
+        <a href="#" class="text-sm font-medium text-purple-200/80 hover:text-white hover:bg-violet-500/10 px-3 py-2 rounded-lg transition-all">공지사항</a>
+        <a href="#" class="text-sm font-medium text-purple-200/80 hover:text-white hover:bg-violet-500/10 px-3 py-2 rounded-lg transition-all">오늘의 뉴스</a>
+        <a href="login.html" class="text-sm font-medium text-violet-200 bg-violet-500/15 border border-violet-400/35 hover:bg-violet-500/25 px-4 py-2 rounded-lg transition-all ml-1">로그인</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="flex-1 flex items-center justify-center px-4 py-16 relative overflow-hidden">
+
+    <!-- background decorations -->
+    <div class="register-hero-glow absolute -top-60 left-1/2 -translate-x-1/2 w-[700px] h-[500px] pointer-events-none opacity-60"></div>
+    <div class="register-hero-grid absolute inset-0 pointer-events-none opacity-50"></div>
+
+    <!-- floating orbs -->
+    <div class="register-orb register-orb-1 absolute w-64 h-64 rounded-full pointer-events-none"></div>
+    <div class="register-orb register-orb-2 absolute w-48 h-48 rounded-full pointer-events-none"></div>
+
+    <div class="relative w-full max-w-md">
+
+      <!-- logo mark -->
+      <div class="register-fade-up text-center mb-8">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4 border border-violet-400/35 register-logo-badge">
+          <span class="text-2xl">⌂</span>
+        </div>
+        <h1 class="font-serif text-3xl text-white tracking-tight">새 계정을 만들어보세요</h1>
+        <p class="text-purple-100/70 text-sm mt-1.5 font-light">SSAFY Home과 함께 집을 더 쉽게 찾아보세요</p>
+      </div>
+
+      <!-- card -->
+      <div class="register-fade-up register-card rounded-2xl p-8 border border-violet-400/28">
+        <form id="registerForm" novalidate>
+
+          <!-- username -->
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-purple-200/80 tracking-wider uppercase mb-2">이름</label>
+            <div class="relative">
+              <span class="register-input-icon absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M5.121 17.804A9 9 0 1118.88 17.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </span>
+              <input
+                id="username"
+                type="text"
+                placeholder="이름을 입력하세요"
+                required
+                class="register-input w-full pl-10 pr-4 py-3 rounded-xl text-sm text-white placeholder-purple-300/40 border border-violet-400/28 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- email -->
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-purple-200/80 tracking-wider uppercase mb-2">이메일</label>
+            <div class="relative">
+              <span class="register-input-icon absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </span>
+              <input
+                id="email"
+                type="email"
+                placeholder="example@email.com"
+                required
+                class="register-input w-full pl-10 pr-4 py-3 rounded-xl text-sm text-white placeholder-purple-300/40 border border-violet-400/28 focus:outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- password -->
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-purple-200/80 tracking-wider uppercase mb-2">비밀번호</label>
+            <div class="relative">
+              <span class="register-input-icon absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+              <input
+                id="password"
+                type="password"
+                placeholder="비밀번호를 입력하세요"
+                required
+                class="register-input w-full pl-10 pr-11 py-3 rounded-xl text-sm text-white placeholder-purple-300/40 border border-violet-400/28 focus:outline-none transition-all"
+              />
+              <button
+                type="button"
+                id="toggleRegisterPw"
+                class="register-toggle-btn absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors"
+              >
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- confirm password -->
+          <div class="mb-6">
+            <label class="block text-xs font-semibold text-purple-200/80 tracking-wider uppercase mb-2">비밀번호 확인</label>
+            <div class="relative">
+              <span class="register-input-icon absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+              <input
+                id="confirmPassword"
+                type="password"
+                placeholder="비밀번호를 다시 입력하세요"
+                required
+                class="register-input w-full pl-10 pr-11 py-3 rounded-xl text-sm text-white placeholder-purple-300/40 border border-violet-400/28 focus:outline-none transition-all"
+              />
+              <button
+                type="button"
+                id="toggleRegisterConfirmPw"
+                class="register-toggle-btn absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors"
+              >
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- message -->
+          <p id="registerMsg" class="hidden register-msg mb-4 text-center text-xs px-3 py-2 rounded-lg border"></p>
+
+          <!-- submit -->
+          <button
+            type="submit"
+            class="register-btn w-full py-3 rounded-xl text-white text-sm font-semibold tracking-wide transition-all"
+          >
+            회원가입
+          </button>
+        </form>
+
+        <!-- divider -->
+        <div class="flex items-center gap-3 my-6">
+          <div class="flex-1 h-px register-divider"></div>
+          <span class="text-xs text-purple-300/50 font-medium">또는</span>
+          <div class="flex-1 h-px register-divider"></div>
+        </div>
+
+        <!-- login link -->
+        <p class="text-center text-sm text-purple-100/70">
+          이미 계정이 있나요?
+          <a href="login.html" class="text-violet-300 hover:text-violet-200 font-semibold transition-colors ml-1">로그인 →</a>
+        </p>
+      </div>
+
+      <!-- bottom note -->
+      <p class="register-fade-up text-center text-[11px] text-purple-300/50 mt-6">
+        회원가입 시 <span class="text-purple-200/70">이용약관</span> 및 <span class="text-purple-200/70">개인정보처리방침</span>에 동의하게 됩니다.
+      </p>
+    </div>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="border-t border-violet-400/15 py-5 text-center text-xs text-purple-200/65">
+    © 2026 <span class="text-violet-300">SSAFY Home</span> · 대한민국 부동산 실거래 정보 플랫폼
+  </footer>
+
+  <script src="js/auth/auth.js"></script>
+  <script src="js/auth/register.js"></script>
+
+  <script>
+    const toggleRegisterPw = document.getElementById("toggleRegisterPw");
+    const toggleRegisterConfirmPw = document.getElementById("toggleRegisterConfirmPw");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    function togglePasswordField(input) {
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    toggleRegisterPw?.addEventListener("click", () => togglePasswordField(passwordInput));
+    toggleRegisterConfirmPw?.addEventListener("click", () => togglePasswordField(confirmPasswordInput));
+  </script>
+</body>
+</html>

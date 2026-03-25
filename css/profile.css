@@ -1,0 +1,133 @@
+/* ====================================
+   SSAFY Home — profile.css
+   ==================================== */
+
+.profile-card{
+  background:#1f1b38;
+  box-shadow:
+  0 0 0 1px rgba(139,92,246,0.12),
+  0 30px 80px rgba(0,0,0,0.45);
+}
+
+
+/* label */
+
+.profile-label{
+display:block;
+font-size:12px;
+font-weight:600;
+letter-spacing:1px;
+color:rgba(221,214,254,0.8);
+text-transform:uppercase;
+margin-bottom:8px;
+}
+
+
+/* input */
+
+.profile-input{
+
+width:100%;
+padding:12px 14px;
+
+border-radius:12px;
+
+background:#2a2545;
+
+border:1px solid rgba(139,92,246,0.25);
+
+color:white;
+
+font-size:14px;
+
+transition:all .2s;
+
+}
+
+.profile-input::placeholder{
+color:rgba(196,181,253,0.45);
+}
+
+.profile-input:focus{
+
+outline:none;
+
+border-color:rgba(167,139,250,0.8);
+
+box-shadow:
+0 0 0 2px rgba(167,139,250,0.15);
+
+}
+
+
+/* save button */
+
+.profile-btn-save{
+
+width:100%;
+
+padding:12px;
+
+border-radius:12px;
+
+font-size:14px;
+
+font-weight:600;
+
+color:white;
+
+background:linear-gradient(135deg,#a78bfa,#6366f1);
+
+transition:all .2s;
+
+}
+
+.profile-btn-save:hover{
+
+transform:translateY(-1px);
+
+box-shadow:0 10px 30px rgba(99,102,241,0.35);
+
+}
+
+
+/* divider */
+
+.profile-divider{
+
+margin:24px 0;
+
+border-color:rgba(139,92,246,0.15);
+
+}
+
+
+/* delete button */
+
+.profile-btn-delete{
+
+width:100%;
+
+padding:12px;
+
+border-radius:12px;
+
+font-size:14px;
+
+font-weight:600;
+
+color:white;
+
+background:#ef4444;
+
+transition:all .2s;
+
+}
+
+.profile-btn-delete:hover{
+
+background:#dc2626;
+
+box-shadow:0 8px 25px rgba(239,68,68,0.4);
+
+}
